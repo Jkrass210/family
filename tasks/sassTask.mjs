@@ -1,7 +1,6 @@
 import gulpSass from 'gulp-sass'; // Импортируем gulp-sass
 import dartSass from 'sass'; // Импортируем dart-sass
 import gulp from 'gulp';
-import cleanCSS from 'gulp-clean-css';
 import rename from 'gulp-rename';
 import plumber from 'gulp-plumber';
 import sourcemaps from 'gulp-sourcemaps';
@@ -37,7 +36,6 @@ export function sassTask() {
             .pipe(sourcemaps.init())
             .pipe(sass().on('error', sass.logError)) // Компиляция Sass с выводом ошибок
             .pipe(postcss(postcssPlugins))
-            .pipe(cleanCSS())
             .pipe(rename('critical.css'))
             .pipe(sourcemaps.write('.'))
             .pipe(dest(paths.output));
@@ -50,7 +48,6 @@ export function sassTask() {
             .pipe(sourcemaps.init())
             .pipe(sass().on('error', sass.logError)) // Компиляция Sass с выводом ошибок
             .pipe(postcss(postcssPlugins))
-            .pipe(cleanCSS())
             .pipe(rename('async.css'))
             .pipe(sourcemaps.write('.'))
             .pipe(dest(paths.output));

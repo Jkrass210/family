@@ -1,7 +1,7 @@
 import { lazyLoadMedia } from './utils/lazyload';
 import { initSwiper } from './library/swiper';
 import { initFancybox } from './library/fancybox';
-import { initValid } from './library/jquery';
+/* import { initValid } from './library/jquery'; */
 import { initNotyf } from './library/notification';
 import { initializeTabs } from './library/tabs';
 import { initTooltip } from './library/typpy';
@@ -19,8 +19,9 @@ import {initShowMoreList} from "./main/initShowMoreList";
 import {initDropDownForm} from "./main/initDropDownForm";
 import {initSmoothNavigation} from "./main/initSmoothNavigation";
 import {initScrollShadows} from "./main/initScrollShadows";
-import {initFileInput} from "./main/initFileInput";
+/* import {initFileInput} from "./main/initFileInput"; */
 import {initMissionAchievement} from "./main/missionAchievement";
+import {initFormValidation} from "./main/initFormValidation";
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNumberAnimationTrigger();
     //initAccordion();
     initSwiper();
-    initValid();
+    /* initValid(); */
     initFancybox();
     tableScroll();
     initSmoothScrollToBlocks();
@@ -40,12 +41,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // initTooltip();
     // initMarquee();
     // modal;
-    initFileInput();
+    //initFileInput();
     initDropDownTabs();
     initShowMoreList();
     initDropDownForm();
     initSmoothNavigation();
     initScrollShadows('.static-table');
     initMissionAchievement();
+    initFormValidation();
 });
 

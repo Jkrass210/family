@@ -51,3 +51,8 @@ picture{
   align-items: center;
   justify-content: center;
 }
+
+img.lazy-img {
+  opacity: 0;
+  transition: opacity .25s linear;
+}

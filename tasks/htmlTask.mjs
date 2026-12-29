@@ -169,44 +169,10 @@ export function addPreloadFonts(done) {
     })();
 }
 
-// Задача для добавления критичных стилей прямо в head
-export function addCriticalCssToHead(done) {
-    (async () => {
-        try {
-            const files = await globby(['**/*.html'], { cwd: distHtmlDir, absolute: true });
-            const criticalCssPath = path.join('dist', 'css', 'critical.css');  // Путь к скомпилированному critical.css
-            let criticalCss = await readFile(criticalCssPath, 'utf-8');  // Чтение содержимого CSS
-
-            // Удаляем пути с "../"
-            criticalCss = criticalCss.replace(/url\(["']?\.\.\/[^"']+["']?\)/g, match => {
-                return match.replace('../', ''); // Убираем "../" из пути
-            });
-
-            for (const file of files) {
-                const html = await readFile(file, 'utf-8');
-                const $ = cheerio.load(html);
-
-                $('link[href="css/critical.css"]').remove();
-
-                // Вставляем критичные стили в head
-                $('head').append(`<style>${criticalCss}</style>`);
-
-                await writeFile(file, $.html(), 'utf-8');
-            }
-
-            done(); // Завершаем задачу
-        } catch (err) {
-            console.error('Error in addCriticalCssToHead:', err);
-            done(err); // Завершаем задачу с ошибкой
-        }
-    })();
-}
-
 // Основная Gulp задача для всех этапов
 export const build = gulp.series(
     copyHtml,
     htmlWebpReplaceTask,
     addPreloadToLCP,
-    addPreloadFonts,
-    addCriticalCssToHead
+    addPreloadFonts
 );

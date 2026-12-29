@@ -2,7 +2,7 @@
   position: relative;
   &__btn {
     position: absolute;
-    inset: 24px 0 0 0;
+    inset: 23px 0 0 0;
     display: flex;
     align-items: center;
     justify-content: end;
@@ -11,6 +11,17 @@
       svg {
         transform: rotate(180deg);
       }
+    }
+    &.chosen {
+      border-radius: 8px;
+      border: 1px solid var(--g300, #DBE0E4);
+      background-color: var(--white, #fff);
+      justify-content: space-between;
+      color: var(--black2);
+      font-size: 17px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 141.176%;
     }
     .svg {
       display: flex;

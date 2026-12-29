@@ -5,8 +5,7 @@ import {
     copyHtml,
     htmlWebpReplaceTask,
     addPreloadToLCP,
-    addPreloadFonts,
-    addCriticalCssToHead
+    addPreloadFonts
 } from './tasks/htmlTask.mjs';
 import { serveTask, reloadBrowser } from './tasks/serveTask.mjs';
 import { fontsTask } from './tasks/fontsTask.mjs';
@@ -66,6 +65,5 @@ export const build = series(
     compressAndCopyVideos, // Добавляем обработку видео
     htmlWebpReplaceTask, // Заменяем изображения на <picture> после обработки
     addPreloadToLCP, // Добавляем предзагрузку для LCP-элементов
-    addPreloadFonts,
-    addCriticalCssToHead
+    addPreloadFonts
 );

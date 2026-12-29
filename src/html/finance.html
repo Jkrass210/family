@@ -423,20 +423,22 @@
                 </p>
               </div>
               <div class="static-form-1">
-                <form>
+                <form class="js-form">
                   <div class="static-form-1__wrapper">
                     <label class="static-form-1__label">
                       <span class="point-title">Для кого</span>
-                      <input class="static-form-1__input" type="text" name="name" placeholder="Введите имя">
+                      <input class="static-form-1__input required" type="text" name="name" placeholder="Введите имя">
+                      <span class="input-error">Это поле не может быть пустым</span>
                     </label>
 
                     <div class="drop-down-form-1">
                       <label class="static-form-1__label drop-down-form-1__label">
                         <span class="point-title">Цель гранта</span>
-                        <input class="static-form-1__input drop-down-form-1__input" type="text"
-                          placeholder="Укажите цель" name="purpose" readonly>
+                        <input class="static-form-1__input drop-down-form-1__input required" type="text" placeholder="Укажите цель" name="purpose" readonly>
+                        <span class="input-error">Укажите цель</span>
                       </label>
-                      <button class="drop-down-form-1__btn">
+                      <button class="drop-down-form-1__btn" type="button">
+                        <span class="text"></span>
                         <span class="svg">
                           <svg width="8" height="4" viewBox="0 0 8 4">
                             <use xlink:href="images/sprite.svg#icon-chevron-up"></use>
@@ -444,20 +446,21 @@
                         </span>
                       </button>
                       <div class="drop-down-form-1__box">
-                        <span class="drop-down-form-1__pount">Бизнес</span>
-                        <span class="drop-down-form-1__pount">Образование</span>
-                        <span class="drop-down-form-1__pount">Здоровье</span>
-                        <span class="drop-down-form-1__pount">Другое</span>
+                        <span class="drop-down-form-1__pount" data-id="1">Бизнес</span>
+                        <span class="drop-down-form-1__pount" data-id="2">Образование</span>
+                        <span class="drop-down-form-1__pount" data-id="3">Здоровье</span>
+                        <span class="drop-down-form-1__pount" data-id="4">Другое</span>
                       </div>
                     </div>
 
                     <label class="static-form-1__label">
                       <span class="point-title">Краткое описание</span>
                       <textarea class="static-form-1__textarea" name="message" placeholder="Основные тезисы"></textarea>
+                      <span class="input-error">Это поле не может быть пустым</span>
                     </label>
 
                     <label class="static-form-1__label-file">
-                      <input class="static-form-1__input-file" type="file" name="file">
+                      <input class="static-form-1__input-file js-file js-file-doc" type="file" name="file">
                       <span class="castom">
                         <span class="text">Загрузить файлы</span>
                         <span class="svg">
@@ -469,12 +472,12 @@
                           </svg>
                         </span>
                       </span>
-                      <span class="castom-text">Пусто</span>
                     </label>
 
                     <label class="static-form-1__label">
                       <span class="point-title">Сумма финансирования</span>
-                      <input class="static-form-1__input" type="text" name="amount" placeholder="Введите сумму">
+                      <input class="static-form-1__input required" type="text" name="amount" placeholder="Введите сумму">
+                      <span class="input-error">Это поле не может быть пустым</span>
                     </label>
 
                     <div class="static-form-1__line-submit">
